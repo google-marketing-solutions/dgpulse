@@ -53,7 +53,7 @@ SELECT DISTINCT
   OCID.ocid,
   IFNULL(CAST(CACC.ca_name_count AS STRING), '0') AS ca_name_count,
   IFNULL(CACC.ca_category_list, '--') AS ca_category_list,
-  IF(C.ecl_enabled = true,
+  IF(UPPER(CAST(C.ecl_enabled AS STRING)) IN ('ON', 'TRUE'),
     'ENABLED', 'DISABLED') AS ecl_status,
   IF(ADDA.dda_conversion_action_count > 0,
     'ENABLED', 'DISABLED') AS dda_conversion_action_status
