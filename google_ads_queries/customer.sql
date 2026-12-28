@@ -15,6 +15,6 @@ SELECT
     customer.id AS account_id,
     customer.descriptive_name AS account_name,
     customer.currency_code AS currency_code,
-    customer.conversion_tracking_setting.enhanced_conversions_for_leads_enabled AS ecl_enabled
+    customer.conversion_tracking_setting.effective_enablement_setting AS ecl_enabled
 FROM
     customer

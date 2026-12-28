@@ -103,10 +103,10 @@ SELECT
   C.bidding_strategy,
   C.shopping_disable_product_feed,
   C.shopping_merchant_id,
-  ((C.budget_amount / 1e6) / ER.rate) AS budget_amount,
+  SAFE_DIVIDE(C.budget_amount / 1e6, ER.rate) AS budget_amount,
   T.troas,
-  (T.tcpa / 1e6) AS tcpa,
-  ((C.cost / 1e6) / ER.rate) AS cost,
+  SAFE_DIVIDE(T.tcpa / 1e6, ER.rate) AS tcpa,
+  SAFE_DIVIDE(C.cost / 1e6, ER.rate) AS cost,
   C.conversions,
   OCID.ocid,
   CE.change_count_by_date,
@@ -129,7 +129,8 @@ FROM
   LEFT JOIN `{bq_dataset}.customer` AS CUST
     ON CUST.account_id = C.account_id
   LEFT JOIN `{bq_dataset}_reference_data.exchange_rates` AS ER
-    ON CUST.currency_code = ER.target_currency
+    ON UPPER(CUST.currency_code) = UPPER(ER.target_currency)
+    AND UPPER(ER.base_currency) = 'USD'
   LEFT JOIN campaigns_with_lookalikes AS CWL
     ON C.campaign_id = CWL.campaign_id
   LEFT JOIN channel_controls AS CC

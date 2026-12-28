@@ -66,7 +66,7 @@ SELECT
   asset_id,
   CASE
     WHEN asset_type_inferred = "YOUTUBE_VIDEO"
-      THEN CONCAT("http://i3.ytimg.com/vi/", video_id , "/hqdefault.jpg")
+      THEN CONCAT("https://i3.ytimg.com/vi/", video_id , "/hqdefault.jpg")
     ELSE image_url
   END AS image_url,
   CASE
